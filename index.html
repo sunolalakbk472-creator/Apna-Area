@@ -525,11 +525,6 @@ siteMenu.addEventListener("click",async e=>{
    return;
   }
  }
- if(b.dataset.static){
-  closeSiteMenu();const t=b.dataset.static;
-  const content={about:"Apna Area is an open marketplace. Independent sellers and service providers publish their own listings; Apna Area does not own their shops or inventory.",contact:"Contact: Please add your official support email and phone number before publishing.",privacy:"Privacy Policy: Apna Area uses account and listing information to operate the marketplace. Publish a complete policy describing data collection, storage, sharing, retention and user rights before launch.",terms:"Terms: Sellers are responsible for their listings, products, services, prices and lawful conduct. Users should verify sellers before making payments. Publish reviewed legal terms before launch."};
-  $("detail").innerHTML=`<h2>${t[0].toUpperCase()+t.slice(1)}</h2><p>${esc(content[t])}</p>`;page("detailPage");return;
- }
  if(b.dataset.siteNav==="guide"){closeSiteMenu();page("guidePage");return;}
  if(b.id==="menuLoginLogout"){
   closeSiteMenu();if(user&&auth){if(confirm("Are you sure you want to log out?"))await auth.signOut()}else login();
